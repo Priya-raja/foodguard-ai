@@ -138,3 +138,8 @@
 - README now includes real screenshots, current architecture/setup, verified evaluation results and explicit limitations. Deployment/security/test documents updated; no deployed URL is claimed.
 - Existing Vercel CLI login is usable. Read-only API confirms the owner's active Hobby plan and no FoodGuard project. Project creation/public deployment still awaits the owner's explicit approval. No billing/visibility change, new Azure resource or Azure inference call was made.
 - Publishing reviewed files using the connected GitHub API with expected-head protection; .env, credentials, virtual environments, caches and build artifacts are excluded. Remote CI for the new commit must be verified after publication.
+
+### Owner-requested project cleanup
+
+- Removed docs/career and its two draft files from the current project. Removed active README/final-report references. Historical Git commits are retained; no history rewrite was requested.
+- Publishing this cleanup after the approved release; the final GitHub Actions gate will be checked against the cleanup commit.

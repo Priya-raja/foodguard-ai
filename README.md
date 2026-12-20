@@ -188,4 +188,4 @@ Owner approval is required before creating the Vercel project/deployment. Reposi
 | `scripts/` | Catalog sync, publication scan and public static/inference release gate |
 | `docs/` | Actual screenshots, architecture, security, provenance, release and deployment notes |
 
-Historical implementation notes remain in [PROGRESS.md](PROGRESS.md). Career/profile drafts are retained under `docs/career`; no social or profile publication is part of this launch.
+Historical implementation notes remain in [PROGRESS.md](PROGRESS.md).

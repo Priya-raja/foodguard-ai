@@ -6,7 +6,7 @@ This records implementation verification before source publication. The owner su
 
 The project now contains a static food intelligence portfolio, structured product cards, local conversations/follow-ups, evidence/source views, developer insights, architecture and actual local evaluation pages. A FastAPI API and private local live console provide the protected Azure integration path. Independent guardrails validate complete exact product evidence and citations before rendering facts, preserve nutrition units and deterministically disclose synthetic data.
 
-Existing Azure setup modules and installed SDK versions are retained. Candidate v2 prompt instructions are saved; cloud v1 and deployed v2 state are not inferred. No resources were recreated or cloud versions changed. README, CI, environment template, lockfiles, security/architecture/deployment docs and career/profile drafts are ready for review.
+Existing Azure setup modules and installed SDK versions are retained. Candidate v2 prompt instructions are saved; cloud v1 and deployed v2 state are not inferred. No resources were recreated or cloud versions changed. README, CI, environment template, lockfiles and security/architecture/deployment docs are ready for review.
 
 ## 2. Architecture and decisions
 
@@ -63,7 +63,6 @@ After browser/security release checks in an unrestricted development environment
 
 - Approve public repository publication and Vercel project/deployment, with account plan reviewed. Never deploy the private API or Azure secrets.
 - Approve a current-price, tightly capped Azure smoke test to verify the existing version/schema; separately approve creating a new immutable agent version if required.
-- Approve any GitHub profile/pin changes and LinkedIn publication after reviewing `docs/career` drafts.
 
 Normal local Git initialization/commits also require an environment that permits `.git` writes. No destructive action, history rewrite or visibility change is proposed without explicit approval.
 
