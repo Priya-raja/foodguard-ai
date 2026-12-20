@@ -1,3 +1,4 @@
+import { DemoInsights } from "@/components/demo-insights";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -84,6 +85,7 @@ export default function Architecture() {
           </p>
         </div>
       </div>
+      <DemoInsights />
       <div className="architecture-flow">
         {steps.map(({ name, system, icon: Icon, text }, i) => (
           <div key={name}>

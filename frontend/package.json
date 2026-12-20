@@ -33,8 +33,15 @@
     "@playwright/test": "^1.56.1"
   },
   "overrides": {
-    "brace-expansion": "2.1.4",
-    "resolve": "1.22.12"
+    "brace-expansion": "2.1.8",
+    "resolve": "1.22.12",
+    "cross-spawn": "7.1.1",
+    "glob": "15.0.9",
+    "minimatch@>=7": "11.0.19",
+    "postcss-selector-parser@^6": "6.1.6"
   },
-  "type": "module"
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  }
 }

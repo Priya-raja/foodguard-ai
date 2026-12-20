@@ -27,3 +27,7 @@
 ## Costs
 Local development, mocked tests, static demo inference: USD 0 incremental Azure spend. No Azure calls authorized or made.
 Potential live smoke test: request budget 1–3, input/output caps and tool calls still incur deployment-specific charges. Before execution, verify current Azure pricing and calculate input tokens × input rate + output tokens × output rate + retrieval/tool charges. USD 5 is a planning budget, not a hard cap; budget alerts do not stop charges. Cloud deployment/version creation requires approval.
+
+## Consumer pantry redesign — 2026-12-20
+
+Use the supplied pantry reference for cream/butter/sage styling, editorial hierarchy and food photography. Replace the chat-first landing page with pantry browsing and statically generated product pages for all six canonical products. Keep FastAPI, private Azure access, evaluation and architecture intact. Add contextual local questions, original locally stored photography, exact nutrition units, separate allergen warnings and source disclosures. Verify production export, pure engine tests and desktop/mobile browser journeys. Preview locally; do not deploy, push or invoke Azure inference.

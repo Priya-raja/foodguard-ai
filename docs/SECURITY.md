@@ -20,9 +20,11 @@ Scope checks are not a comprehensive injection defense. Model output text never 
 
 ## Secret audit and supply chain
 
-The initial folder contained no `.git`, so no local history could be reviewed. `.env` remains untouched and ignored. A publication scan passes over source/build files without printing secret values. It checks known private endpoint/resource values, common GitHub token patterns, private key markers and UUID identifiers. This is limited pattern matching; it does not establish that every secret type is absent. Run a full approved secret scanner on actual Git history before publication, and rotate any discovered credentials. Do not rewrite history without approval.
+The private root `.env` remains ignored and is never copied into the public frontend. The publication scanner checks known private endpoint/resource values and token/key patterns without printing values. Gitleaks 8.30.1 scans the staged publication files, static export and actual repository history with redacted output. Two historical nutrition field-name false positives were confirmed; `.gitleaks.toml` allowlists only those exact schema-key values while retaining all default rules. No files or whole credential rules are excluded by that exception.
 
-Azure SDK versions were not upgraded. Added runtime and development packages are locked. A fresh online `npm audit`/Python vulnerability audit was not possible with restricted network access. Offline npm reported deprecated ESLint 9.39.5 and glob 10.5.0 in development tooling. Review advisories and compatible upgrades before public launch; no clean vulnerability audit is claimed. These packages are not a Python inference endpoint and the published artifact is static, but CI/build supply-chain risk still matters.
+The initial JavaScript audit found nine affected build/lint dependency entries. Patched npm overrides and the lockfile resolve them; the final npm audit reports zero known vulnerabilities. pip-audit 2.10.1 also reports zero known Python vulnerabilities with no skipped packages. GitHub Actions repeats dependency audits. Results are time-bound and not proof that every vulnerability or secret type is absent. See [release verification](TEST_RESULTS.md).
+
+The release gate in scripts/check_public_demo.py rejects frontend API routes, source-level network/environment/server dependencies, non-static/private artifacts, backend rewrites, inference/service URLs and missing public CSP isolation. Browser tests prove the catalog, demo questions and follow-ups work offline. Actual deployed response headers and the absence of server functions must still be verified after owner deployment approval.
 
 ## Reporting
 

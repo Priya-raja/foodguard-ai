@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#203c32"/><path d="M32 10 49 17v14c0 11-8 19-17 23-9-4-17-12-17-23V17Z" fill="none" stroke="#e6ecdf" stroke-width="3"/><path d="m23 31 6 6 13-14" fill="none" stroke="#b8cf9a" stroke-width="4"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#58774A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <title>FoodGuard heart with heartbeat</title>
+  <path d="M32 54C26 49 9 38 9 24C9 15.5 14.8 10 22.5 10C26.7 10 30 12.1 32 15.5C34 12.1 37.3 10 41.5 10C49.2 10 55 15.5 55 24C55 38 38 49 32 54Z"/>
+  <path d="M16 31H24L28 22L35 40L40 31H48"/>
+</svg>

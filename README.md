@@ -1,178 +1,191 @@
-# FoodGuard
+# foodguard.
 
-**Know what's in your food.** A food intelligence portfolio demonstrating Microsoft Foundry, Foundry IQ, MCP retrieval, independent evidence guardrails and a full-stack product experience.
+**Good food starts with knowing what's inside.**
 
-> **Synthetic demonstration data. Not suitable for real-world food safety decisions.** All six products are fictional. FoodGuard is an engineering demonstration, not a medical application or certified allergen safety service.
+Explore ingredients, declared allergens, may-contain warnings and nutritional information for six fictional foods in a curated pantry. Browse product pages, search by keyword or ask a focused question with source references.
 
-Families need to distinguish ingredients, declared allergens and cross-contamination warnings. FoodGuard makes those distinctions inspectable and keeps nutritional units attached to their source. The portfolio explores a practical engineering question: how can an application refuse unsupported product claims even when an agent returns them?
+> **Synthetic demonstration data and illustrative food photography. Not suitable for real-world food safety decisions.** Missing allergen warnings never guarantee safety. Always check the actual label and manufacturer.
 
-The public experience is a credential-free, static Next.js demo. The private local path connects to the existing Azure agent through a protected FastAPI API. No new Azure resources or model deployments are required.
+[![FoodGuard checks](https://github.com/Priya-raja/foodguard-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Priya-raja/foodguard-ai/actions/workflows/ci.yml)
 
-**Publication status:** source repository: [Priya-raja/foodguard-ai](https://github.com/Priya-raja/foodguard-ai). No verified public deployment URL. Screenshots and browser verification are pending an environment that permits browser automation. Browser tests generate desktop/mobile screenshots into `docs/screenshots/`; none are represented as already captured.
+**Launch status:** release checks completed locally; public Vercel deployment awaits owner approval. No verified public application URL is claimed yet. [Release evidence](docs/TEST_RESULTS.md) · [Deployment procedure](docs/DEPLOYMENT.md)
 
-## What to explore
+## Application screenshots
 
-- Search-first product catalog, editorial food packaging illustrations, responsive layouts, conversation follow-ups and structured ingredient/allergen/nutrition evidence cards.
-- Expandable developer insights that clearly label local execution. No invented MCP traces, query variants or token usage.
-- Architecture page tracing the private Foundry flow and its trust boundaries.
-- Evaluation page reading an actual generated local report; cloud baseline comparison explicitly unmeasured.
-- FastAPI private console at `/private` in live mode, with bearer authentication and bounded usage.
+Captured from the actual production export using Chromium, not design mockups. Click to inspect the full image.
 
-## Stack
+| Desktop homepage · 1440px | Mobile homepage · 390px |
+| --- | --- |
+| [![Desktop FoodGuard homepage](docs/screenshots/desktop-home.png)](docs/screenshots/desktop-home.png) | [![Mobile FoodGuard homepage](docs/screenshots/mobile-home.png)](docs/screenshots/mobile-home.png) |
 
-Python 3.13+, uv, FastAPI, Pydantic, pytest, Ruff; Next.js 16.4.6, React, TypeScript, Tailwind CSS, shadcn/ui Button pattern, Radix Slot and Lucide. The Azure integrations retain **azure-ai-projects 2.2.0**, **openai 2.9.0**, **azure-search-documents 12.1.0** and **azure-identity 1.27.1** in `uv.lock`. SDK imports and model construction are checked without cloud requests. Preview service behavior still requires an approved live smoke test.
+[Chips search](docs/screenshots/desktop-search-chips.png) · [Mobile search](docs/screenshots/mobile-search-chips.png) · [Cited answer](docs/screenshots/mobile-search-answer.png) · [Product detail](docs/screenshots/desktop-product.png) · [Pantry suggestions](docs/screenshots/mobile-pantry-suggestions.png)
 
-## Architecture
+The approved experience includes a custom olive heart-and-heartbeat SVG, locally hosted Playfair Display/DM Sans fonts and original food photography. [Asset provenance and prompts](docs/design/PHOTOGRAPHY-V2.md) and [font licenses](frontend/public/fonts) are included.
+
+## What the demo does
+
+- Browses Choco Crunch Cereal, Classic Potato Chips, Instant Chicken Noodles, Orange Fruit Drink, Oat and Honey Biscuits and Creamy Chocolate Spread.
+- Shows compact search results immediately, without the homepage hero or unrelated spotlight. Clearing restores the landing page.
+- Distinguishes keyword discovery from questions, keeps follow-up context, and separates declared allergens from may-contain warnings.
+- Preserves original nutrition units: per 100 g for solids and per 100 ml for the drink. No invented health ratings or safety scores.
+- Offers a friendly collection explanation and clickable pantry suggestions for unknown products.
+- Exposes architecture, actual available local metadata and evaluation methodology through **Behind the AI**.
+
+## Architecture and cost boundary
 
 ```mermaid
-flowchart LR
-  U[User] --> N[Next.js]
-  N -->|Public static demo| D[Local synthetic catalog]
-  U -->|Private local console| F[FastAPI]
-  N -. Private integration architecture .-> F
-  F --> G[Product and scope gate]
-  G --> A[Foundry Agent / explicit version]
-  A --> M[MCP retrieve tool]
-  M --> K[Foundry IQ / minimal + extractive]
-  K --> S[Azure AI Search Free / BM25 + semantic ranking]
-  S --> E[Exact evidence and citation validation]
-  E --> O[Deterministic facts + disclosure]
-  O --> F
+flowchart TD
+  Browser[Public browser] --> Static[Next.js static export on Vercel]
+  Static --> Catalog[Six local synthetic products]
+  Catalog --> Demo[Deterministic TypeScript answers and citations]
+  Owner[Private demonstrator] --> API[Loopback FastAPI with bearer authentication]
+  API --> Policy[Scope, evidence and budget guardrails]
+  Policy --> Agent[Existing Microsoft Foundry agent]
+  Agent --> MCP[Existing managed-identity MCP connection]
+  MCP --> IQ[Foundry IQ knowledge base]
+  IQ --> Search[Existing Azure AI Search index]
+  Search --> Retrieval[BM25 and semantic ranking]
+  Retrieval --> Evidence[Canonical evidence and citation validation]
+  Evidence --> API
 ```
 
-The public Next.js build has no API routes, Azure clients, live toggle or inference fetch calls. It remains usable if Azure is offline. The separate private console uses same-origin authenticated requests to the local API. See [architecture](docs/ARCHITECTURE.md) for the distinction between the implemented UI paths and the desired unified production architecture.
+**The public website cannot call the private inference path.** It ships static HTML/CSS/JavaScript, local images/fonts and synthetic JSON. It has no API routes, Azure SDK, credentials, server actions, live toggle or inference endpoint. Vercel configuration applies `connect-src 'none'`; the release gate checks this configuration and the public artifact. Browser tests also demonstrate that search, questions and follow-ups work offline. Actual hosted security headers must still be verified after deployment.
 
-## Foundry IQ and MCP
+The existing private integration remains available locally: FastAPI → Microsoft Foundry → MCP `knowledge_base_retrieve` → Foundry IQ → Azure AI Search. Minimal reasoning/extractive retrieval, semantic ranking and existing resource names are preserved. No vector database, embedding deployment, additional Azure resource or hosted public Python backend is created.
 
-The original setup modules are preserved: Search index, ingestion, semantic configuration, knowledge source, knowledge base, MCP connection and agent creation. Existing resource names remain unchanged. Knowledge base reasoning is minimal and output extractive; no embeddings or vector store were added.
+[Detailed architecture](docs/ARCHITECTURE.md) · [Security boundary](docs/SECURITY.md) · [Cost controls](docs/COSTS.md)
 
-The project-managed identity authenticates the MCP connection to Azure AI Search. The local operator authenticates to Foundry through `DefaultAzureCredential`. The allowed tool is `knowledge_base_retrieve`. Context-aware query rewriting and managed conversation history were previously demonstrated according to the project owner; they have not been independently rerun here. The private API supplies bounded application history for isolation rather than persisting remote conversation IDs in the UI.
+## Local setup
 
-Never run provisioning modules simply to start the app. Updating existing resources now requires the explicit `FOODGUARD_ALLOW_MUTATION=I_APPROVE_EXISTING_RESOURCE_UPDATE` opt-in after approval.
-
-## Agent versions and guardrails
-
-The audited local prompt already contained v2-style restrictions. It is preserved as `foodguard/prompts/audited-local.txt`; the strengthened candidate is `v2.txt`. The original cloud v1 instructions, deployed version numbers and v2 deployment are **unverified**. No version was overwritten, deleted or created in Azure. `create_version` retains immutable cloud versioning when explicitly approved and invoked. The API requires an explicit existing `FOODGUARD_AGENT_VERSION`.
-
-Independent controls:
-
-1. Conservative scope and exact product resolution; ambiguous references require clarification.
-2. Fresh evidence must match the exact catalog ID, complete canonical content and a retrieval citation reference.
-3. Agent prose and agent-controlled tool arguments cannot supply evidence. Unknown schemas fail closed.
-4. Product facts are rendered deterministically after validation, preserving units, declared/may-contain distinctions and missing-information labels.
-5. Every answer includes the synthetic disclosure; no allergen safety guarantee is made.
-6. Observed query variants above two cause the application to reject the result. This does not prevent or refund agent-side overgeneration.
-
-Keyword checks are incomplete prompt-injection defenses. Citation presence alone does not establish factual accuracy. The strict validator intentionally refuses changed or unrecognized evidence rather than guessing. This is a constrained six-product demonstrator, not a general-purpose food assistant.
-
-## Local development — no Azure needed
+Requirements: **Python 3.13**, **Node.js 24**, npm and [uv](https://docs.astral.sh/uv/). The public demo needs no Azure account, credentials or environment file.
 
 ```bash
+git clone https://github.com/Priya-raja/foodguard-ai.git
+cd foodguard-ai
 uv sync --locked
-uv run pytest -q
 uv run python -m evaluations.run
-uv run uvicorn foodguard.api:app --host 127.0.0.1 --port 8000 --no-access-log
+FOODGUARD_MODE=demo uv run uvicorn foodguard.api:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
 In another terminal:
 
 ```bash
-cd frontend
+cd foodguard-ai/frontend
 npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. The frontend runs locally without the Python server; the demo API is independently available at `http://127.0.0.1:8000/docs`. Demo mode never imports the Azure configuration module. Do not put Azure environment values in `frontend/` or `NEXT_PUBLIC_*` variables.
+Open **http://127.0.0.1:3000**. Demo API documentation is at **http://127.0.0.1:8000/docs**. The public frontend is deliberately independent of the API and works without the Python server. Keep Azure configuration only in the ignored root `.env`; never create frontend environment files or `NEXT_PUBLIC_*` credentials.
 
-When editing the catalog, run `uv run python scripts/sync_demo.py` and regenerate evaluation reports before building.
-
-## Private live demonstration
-
-Read [security](docs/SECURITY.md) and [cost controls](docs/COSTS.md) first. Reuse your existing root `.env`; [.env.example](.env.example) lists the variable names without real identifiers. Review pricing and approve the capped experiment before enabling paid calls.
+For a local production preview:
 
 ```bash
-# Only after cost approval; choose an existing, verified agent version.
+cd frontend
+npm run build
+python3 -m http.server 4173 --bind 127.0.0.1 --directory out
+```
+
+Open **http://127.0.0.1:4173**. This simple preview does not apply Vercel's production response headers.
+
+## Private FastAPI and Microsoft Foundry demonstration
+
+The private path is preserved, separately authenticated and never deployed with the public website. Reuse the owner's existing resources and root configuration listed in [.env.example](.env.example). Do not run provisioning modules during release preparation.
+
+**Live calls remain opt-in and incur deployment-specific Azure charges.** Review current pricing and approve a concrete capped experiment before enabling them. Launch preparation does not authorize paid smoke tests.
+
+```bash
+# Only after separate paid-call approval and confirming an existing agent version:
 export FOODGUARD_MODE=live
-export FOODGUARD_AGENT_VERSION=2
+export FOODGUARD_AGENT_VERSION='your-existing-verified-version'
 export FOODGUARD_ALLOW_LIVE=I_APPROVE_LOCAL_PAID_CALLS
 # Set FOODGUARD_ACCESS_TOKEN privately to a random value of at least 32 characters.
 uv run uvicorn foodguard.api:app --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
 ```
 
-Open `http://127.0.0.1:8000/private` and enter your private token. The token is held in page memory, never persisted in browser storage. Version `2` above is an example, not a verified cloud version. The console shows actual available SDK metadata and guardrail decisions. Unrecognized evidence produces a fallback.
+Open **http://127.0.0.1:8000/private** and enter the token; it stays in page memory. Do not expose the API through a public hostname or tunnel. Live mode requires the approval flag, token and explicit version; no deployed cloud version is asserted here.
 
-Live mode requires the opt-in, bearer token and explicit version. Requests are serialized, SDK timeouts configured and inference retries disabled. Default limits: 3 live attempts per process, 600 output tokens per response, conservative 12,000-token application reservation, 10 writes/minute, 100 sessions, 30-minute session TTL and 1,000 characters/question. These process controls are **not hard Azure spending limits**. Run one private local worker; do not publicly host the live API or expose it through a tunnel.
+Default application limits: three live attempts/process, 600 output tokens/answer, a conservative 12,000-token process reservation, ten writes/minute, 100 sessions, 30-minute session TTL and 1,000 characters/question. Requests are serialized; SDK timeouts and no automatic inference retry limit runaway work. These process-local controls reset on restart and **are not hard Azure spending caps**.
 
-## API
-
-| Endpoint | Purpose |
+| API endpoint | Purpose |
 | --- | --- |
-| `GET /health` | Local liveness and mode; does not query Azure |
+| `GET /health` | Mode and liveness; does not query Azure |
 | `GET /api/products?q=` | Synthetic catalog search |
-| `GET /api/products/{id}` | Structured product data |
-| `POST /api/conversations` | Opaque local conversation |
-| `POST /api/chat` | Validated answer, evidence, telemetry and guardrail result |
-| `GET /api/demo/scenarios` | Curated local examples |
+| `GET /api/products/{id}` | Canonical product fields |
+| `POST /api/conversations` | Opaque, locally scoped conversation |
+| `POST /api/chat` | Guarded answer, sources and available telemetry |
+| `GET /api/demo/scenarios` | Curated local scenarios |
 | `GET /private` | Private live console; absent in demo mode |
 
-Chat accepts `question`, optional `conversation_id` and optional `product_id`. Responses include structured product facts, sources, MCP statuses, redacted query variants, matched document IDs, actual token counts when supplied by the SDK, measured request latency, mode and synthetic indicator. Requested agent version/configured deployment are separate from SDK-confirmed agent/model fields, which remain null when unavailable. Missing metadata remains empty or null. API errors have `{error: {code, request_id}}`. No SDK exceptions or request text are returned in error responses.
+## Verified evaluation and release checks
 
-## Evaluation and tests
+Verified locally on **2026-12-20**:
+
+| Check | Actual result |
+| --- | --- |
+| Backend unit, integration and SDK compatibility tests | **37 passed; 1 paid live test skipped** |
+| Frontend engine and search tests | **10 passed** |
+| Browser checks at 1440px, 768px and 390px | **18 passed**, including offline public-demo checks |
+| Deterministic application evaluation | **10/10 scenarios passed; 0 Azure calls** |
+| Python lint/format, TypeScript, ESLint, production export | Passed |
+| npm audit after dependency remediation | **0 known vulnerabilities** |
+| pip-audit 2.10.1 | **0 known vulnerabilities; no skipped packages** |
+| Publication-value scan and public static/inference boundary gate | Passed |
+| Gitleaks historical scan | Four existing commits scanned; two public nutrition field-name false positives reviewed and narrowly allowlisted; final scan clean |
+
+The evaluation measures deterministic application assertions using synthetic evidence. **It is not an LLM accuracy, groundedness or cloud reliability benchmark.** Microsoft Foundry agent v1/v2 comparison, current deployed version and current live MCP schema remain unmeasured. Actual cloud token usage is shown only when supplied by a live SDK response; public metadata never invents it.
+
+Automated axe scans report no violations on the tested homepage, product, search and unknown-product states. This is not a full manual screen-reader/WCAG certification. [Evaluation methodology](docs/EVALUATION.md) · [JSON report](evaluations/report.json) · [Readable report](evaluations/REPORT.md) · [Release test record](docs/TEST_RESULTS.md)
+
+Reproduce the checks:
 
 ```bash
 uv run ruff check foodguard tests evaluations scripts
 uv run ruff format --check foodguard tests evaluations scripts
-uv run pytest -q
+FOODGUARD_MODE=demo FOODGUARD_RUN_LIVE_TESTS=0 uv run pytest -q
 uv run python -m evaluations.run
+uv run python scripts/scan_secrets.py
 cd frontend
+npm ci
 npm run lint
 npm run typecheck
 npm test
+npm audit --audit-level=low
 npm run build
+python3 ../scripts/check_public_demo.py
 npx playwright install chromium
 npm run test:e2e
 ```
 
-See [evaluation methodology](docs/EVALUATION.md), [local JSON report](evaluations/report.json) and [readable report](evaluations/REPORT.md). Currently **37 backend tests pass, 1 paid Azure test is skipped**, **6 frontend engine tests pass**, and **10/10 local application scenarios pass**. These are deterministic application results, not cloud agent accuracy metrics. Browser tests are authored but blocked locally by the sandbox; CI is prepared but has not run on GitHub.
+GitHub Actions runs the same unprivileged demo checks and dependency audits; it has no Azure credentials or live inference approval. [Inspect the actual latest workflow run](https://github.com/Priya-raja/foodguard-ai/actions/workflows/ci.yml) rather than assuming a local result proves remote CI.
 
-Optional paid checks are separate and never part of ordinary CI:
+## Production deployment
 
-```bash
-# After approval and private environment configuration:
-uv run python -m evaluations.live --enable-live --versions 1 2 --limit 2
-# Or exactly one separately opted-in paid SDK smoke test:
-FOODGUARD_RUN_LIVE_TESTS=1 uv run pytest tests/live -q
-```
+The intended target is a new **Vercel Hobby** project serving only `frontend/out`, on the owner's existing Hobby account. No environment variables, databases, domains, paid integrations or Python functions are needed. Hobby is for [personal/non-commercial use](https://vercel.com/docs/plans/hobby); account limits still apply.
 
-The live runner caps total attempts across versions at 1–3 and writes JSON/Markdown only from actual responses. It never fabricates a missing baseline or provisions a version. Costs from separate runs add up.
+Owner approval is required before creating the Vercel project/deployment. Repository visibility is already public and will not be changed. Deployment will only be reported successful after the returned HTTPS URL, response headers, product deep links, search, mobile rendering and inference isolation have been checked. [Deployment and rollback procedure](docs/DEPLOYMENT.md)
 
-## Observability and security
+## Known limitations
 
-Structured allowlisted logs record request IDs, duration, mode, agent version, token counts when available, MCP status, retrieval outcome and guardrail decision. Questions, bearer tokens, raw SDK payloads, remote conversation IDs and internal resource identifiers are omitted. No cloud monitoring is configured. [Architecture documentation](docs/ARCHITECTURE.md) explains a future Application Insights/OpenTelemetry integration.
-
-Run `uv run python scripts/scan_secrets.py` before publication. This scans publishable files and any static build against known private endpoint/resource values and token/private-key patterns without printing matches. It is not a complete secret scanner. The initial folder had no Git repository/history, so historical secret exposure cannot be assessed here. Do not rewrite history or change visibility as part of setup.
-
-## Cost-conscious deployment
-
-Incremental Azure calls during implementation: **0**. Static public demo inference cost: **USD 0**. Local execution costs no Azure inference. Vercel account eligibility and hosting charges must be checked separately; no deployment or hosting charge has been incurred by this work.
-
-The public artifact is `frontend/out` (static HTML, JS and CSS). [Deployment instructions](docs/DEPLOYMENT.md) include Vercel settings, security headers, release checks and URL verification. Do not deploy the root Python folder or add Azure secrets to Vercel. Publication requires your approval. No live demo link is included until verified.
-
-## Limitations and next steps
-
-- Live agent version, MCP response schema and cloud behavior need a small approved smoke test. Parser fixtures are mocked, not recorded Azure traces.
-- No real-world food verification, medical guidance, safety certification or exhaustive injection protection.
-- Strict evidence matching intentionally rejects partial or changed cloud documents; catalog updates require review.
-- The TypeScript demo and Python policy are independent implementations; parity tests and catalog synchronization reduce drift, but are not a formal equivalence proof.
-- The Next.js demo and private local console are separate interfaces. A unified authenticated live Next.js experience is a future enhancement, not part of the public bundle.
-- In-memory sessions and budgets reset on process restart. Production multi-tenant identity, durable quotas and distributed rate limiting are future work.
-- Browser/mobile/accessibility checks, screenshots and GitHub-hosted CI remain unverified in this workspace. Source commits were published through the GitHub API; local Git metadata remains blocked.
-- A fresh network dependency vulnerability audit remains necessary before publication. Offline installation reported deprecated development tooling; successful lint/build does not establish dependency security.
-
-Future work: approved recorded traces, deeper retrieval evaluation, better product-reference resolution, user authentication, reviewed deployment-specific observability and a larger audited dataset. No paid infrastructure is required for the portfolio demo.
+- All products, ingredients and nutrition are synthetic. Photos are illustrative and do not verify ingredient content or commercial packaging.
+- Search and question resolution are intentionally scoped to six products. Unknown or ambiguous references must not become product evidence.
+- Public TypeScript and private Python policies are independent implementations. Tests and catalog parity checks reduce drift but are not a formal equivalence proof.
+- Scope keywords are not a complete prompt-injection defense. Private output additionally requires matching canonical fresh evidence and a citation; unrecognized schemas fail closed.
+- Live cloud behavior is not independently retested in this release; the paid test is deliberately skipped. Existing private integration is retained, not newly provisioned or publicly hosted.
+- Private sessions, limits and authentication serve one local demonstrator. They are not a multi-tenant production API.
+- Vulnerability and secret scanners report known findings at scan time, not a guarantee that every flaw or credential type is absent. New advisories can appear after release.
+- Inline Next.js hydration currently needs CSP `script-src 'unsafe-inline'`. Responses are rendered as text, with no model-provided HTML insertion.
+- Public URL and deployed-header verification remain pending owner deployment approval. No successful deployment is claimed in this document.
 
 ## Repository guide
 
-`foodguard/` — preserved Azure setup plus API, providers, policies and private console. `frontend/` — static portfolio. `tests/unit`, `tests/integration`, `tests/live` — separate test layers. `evaluations/` — deterministic runner and opt-in live smoke runner. `docs/` — architecture, security, deployment, career and release evidence. `PLAN.md` / `PROGRESS.md` — audit and implementation record.
+| Path | Contents |
+| --- | --- |
+| `frontend/` | Approved Next.js/TypeScript/Tailwind static demo, local assets and browser tests |
+| `foodguard/` | Existing Azure setup/retrieval, guarded FastAPI service and private console |
+| `data/` | Six canonical synthetic products |
+| `tests/` | Python unit, mocked integration and separately opted-in live test |
+| `evaluations/` | Reproducible deterministic reports and optional capped live runner |
+| `scripts/` | Catalog sync, publication scan and public static/inference release gate |
+| `docs/` | Actual screenshots, architecture, security, provenance, release and deployment notes |
 
-Career materials are drafts in [docs/career](docs/career/LAUNCH.md), including a [profile README](docs/career/PROFILE_README.md). No profile changes or social posts have been published. Source publication to this repository was explicitly requested by the owner.
+Historical implementation notes remain in [PROGRESS.md](PROGRESS.md). Career/profile drafts are retained under `docs/career`; no social or profile publication is part of this launch.

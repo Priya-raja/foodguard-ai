@@ -1,0 +1,9 @@
+title = "FoodGuard publication scan"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Canonical public nutrition field names, not credentials"
+regexTarget = "secret"
+regexes = ['''^nutrition_per_100(?:g|ml)$''']

@@ -4,6 +4,7 @@ on:
   pull_request:
 env:
   FOODGUARD_MODE: demo
+  FOODGUARD_RUN_LIVE_TESTS: "0"
 permissions:
   contents: read
 jobs:
@@ -21,6 +22,7 @@ jobs:
       - run: uv run pytest -q
       - run: uv run python -m evaluations.run
       - run: uv run python scripts/scan_secrets.py
+      - run: uvx --from pip-audit==2.10.1 pip-audit --path .venv/lib/python3.13/site-packages
       - uses: actions/upload-artifact@v4
         with:
           name: local-evaluation
@@ -40,12 +42,14 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
+      - run: npm audit --audit-level=low
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: '1'
+      - run: python3 ../scripts/check_public_demo.py
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4

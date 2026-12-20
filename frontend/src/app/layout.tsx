@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { Header, Footer } from "@/components/shell";
 import "./globals.css";
 export const metadata: Metadata = {
-  title: "FoodGuard — Know what’s in your food.",
+  title: "FoodGuard — Good food starts with knowing what's inside.",
   description:
-    "Explore ingredients, allergens and nutrition with evidence. A synthetic-data AI engineering demonstration by Priya.",
+    "Explore the ingredients, allergens and nutritional information of foods in our curated pantry.",
 };
 export default function RootLayout({
   children,
