@@ -1,0 +1,57 @@
+name: FoodGuard checks
+on:
+  push:
+  pull_request:
+env:
+  FOODGUARD_MODE: demo
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.11.16'
+          python-version: '3.13'
+      - run: uv sync --locked
+      - run: uv run ruff check foodguard tests evaluations scripts
+      - run: uv run ruff format --check foodguard tests evaluations scripts
+      - run: uv run pytest -q
+      - run: uv run python -m evaluations.run
+      - run: uv run python scripts/scan_secrets.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local-evaluation
+          path: |
+            evaluations/report.json
+            evaluations/REPORT.md
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-evidence
+          path: |
+            docs/screenshots/
+            frontend/test-results/
