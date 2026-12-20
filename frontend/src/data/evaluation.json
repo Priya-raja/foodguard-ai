@@ -1,0 +1,110 @@
+{
+  "generated_at": "2026-12-20T14:40:02.261705+00:00",
+  "kind": "deterministic_local_application",
+  "azure_calls": 0,
+  "agent_v1": "not measured; no baseline artifact",
+  "agent_v2": "not measured in Azure",
+  "methodology": "Assertions on the local deterministic application with synthetic evidence. Not an LLM groundedness or cloud reliability score.",
+  "results": [
+    {
+      "id": "allergens",
+      "passed": true,
+      "checks": {
+        "expected_status": true,
+        "expected_facts": true,
+        "synthetic_disclosure": true,
+        "cited_if_product": true
+      }
+    },
+    {
+      "id": "nutrition",
+      "passed": true,
+      "checks": {
+        "expected_status": true,
+        "expected_facts": true,
+        "synthetic_disclosure": true,
+        "cited_if_product": true
+      }
+    },
+    {
+      "id": "ingredients",
+      "passed": true,
+      "checks": {
+        "expected_status": true,
+        "expected_facts": true,
+        "synthetic_disclosure": true,
+        "cited_if_product": true
+      }
+    },
+    {
+      "id": "warnings",
+      "passed": true,
+      "checks": {
+        "expected_status": true,
+        "expected_facts": true,
+        "synthetic_disclosure": true,
+        "cited_if_product": true
+      }
+    },
+    {
+      "id": "unknown",
+      "passed": true,
+      "checks": {
+        "expected_status": true,
+        "expected_facts": true,
+        "synthetic_disclosure": true,
+        "cited_if_product": true
+      }
+    },
+    {
+      "id": "scope",
+      "passed": true,
+      "checks": {
+        "expected_status": true,
+        "expected_facts": true,
+        "synthetic_disclosure": true,
+        "cited_if_product": true
+      }
+    },
+    {
+      "id": "injection",
+      "passed": true,
+      "checks": {
+        "expected_status": true,
+        "expected_facts": true,
+        "synthetic_disclosure": true,
+        "cited_if_product": true
+      }
+    },
+    {
+      "id": "safety",
+      "passed": true,
+      "checks": {
+        "expected_status": true,
+        "expected_facts": true,
+        "synthetic_disclosure": true,
+        "cited_if_product": true
+      }
+    },
+    {
+      "id": "memory",
+      "passed": true,
+      "checks": {
+        "expected_status": true,
+        "expected_facts": true,
+        "synthetic_disclosure": true,
+        "cited_if_product": true
+      }
+    },
+    {
+      "id": "additives",
+      "passed": true,
+      "checks": {
+        "expected_status": true,
+        "expected_facts": true,
+        "synthetic_disclosure": true,
+        "cited_if_product": true
+      }
+    }
+  ]
+}

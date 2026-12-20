@@ -1,0 +1,117 @@
+
+[
+  {
+    "id": "food-001",
+    "product_name": "Choco Crunch Cereal",
+    "category": "Breakfast Cereal",
+    "ingredients": "Whole grain wheat, sugar, cocoa powder, salt, barley malt extract",
+    "allergens": ["Wheat", "Barley", "Gluten"],
+    "may_contain": ["Milk", "Nuts"],
+    "additives": [],
+    "nutrition_per_100g": {
+      "energy_kcal": 380,
+      "sugar_g": 25,
+      "fat_g": 4,
+      "saturated_fat_g": 1.5,
+      "protein_g": 8,
+      "fiber_g": 6,
+      "salt_g": 0.8
+    },
+    "source": "Synthetic demo dataset"
+  },
+  {
+    "id": "food-002",
+    "product_name": "Creamy Chocolate Spread",
+    "category": "Spread",
+    "ingredients": "Sugar, palm oil, hazelnuts, cocoa powder, skimmed milk powder, soy lecithin",
+    "allergens": ["Hazelnuts", "Milk", "Soy"],
+    "may_contain": [],
+    "additives": ["E322"],
+    "nutrition_per_100g": {
+      "energy_kcal": 539,
+      "sugar_g": 56,
+      "fat_g": 31,
+      "saturated_fat_g": 11,
+      "protein_g": 6,
+      "fiber_g": 3,
+      "salt_g": 0.1
+    },
+    "source": "Synthetic demo dataset"
+  },
+  {
+    "id": "food-003",
+    "product_name": "Orange Fruit Drink",
+    "category": "Beverage",
+    "ingredients": "Water, orange juice concentrate, sugar, citric acid, sodium benzoate",
+    "allergens": [],
+    "may_contain": [],
+    "additives": ["E330", "E211"],
+    "nutrition_per_100ml": {
+      "energy_kcal": 48,
+      "sugar_g": 11,
+      "fat_g": 0,
+      "saturated_fat_g": 0,
+      "protein_g": 0.2,
+      "fiber_g": 0,
+      "salt_g": 0.02
+    },
+    "source": "Synthetic demo dataset"
+  },
+  {
+    "id": "food-004",
+    "product_name": "Classic Potato Chips",
+    "category": "Snack",
+    "ingredients": "Potatoes, sunflower oil, salt",
+    "allergens": [],
+    "may_contain": ["Milk"],
+    "additives": [],
+    "nutrition_per_100g": {
+      "energy_kcal": 530,
+      "sugar_g": 0.5,
+      "fat_g": 34,
+      "saturated_fat_g": 3,
+      "protein_g": 6,
+      "fiber_g": 4,
+      "salt_g": 1.5
+    },
+    "source": "Synthetic demo dataset"
+  },
+  {
+    "id": "food-005",
+    "product_name": "Instant Chicken Noodles",
+    "category": "Instant Food",
+    "ingredients": "Wheat flour, palm oil, salt, chicken seasoning, monosodium glutamate",
+    "allergens": ["Wheat", "Gluten"],
+    "may_contain": ["Soy", "Egg"],
+    "additives": ["E621"],
+    "nutrition_per_100g": {
+      "energy_kcal": 450,
+      "sugar_g": 3,
+      "fat_g": 18,
+      "saturated_fat_g": 8,
+      "protein_g": 9,
+      "fiber_g": 3,
+      "salt_g": 4.5
+    },
+    "source": "Synthetic demo dataset"
+  },
+  {
+    "id": "food-006",
+    "product_name": "Oat and Honey Biscuits",
+    "category": "Biscuits",
+    "ingredients": "Oats, wheat flour, honey, butter, sugar, sodium bicarbonate",
+    "allergens": ["Wheat", "Gluten", "Milk"],
+    "may_contain": ["Nuts", "Egg"],
+    "additives": ["E500"],
+    "nutrition_per_100g": {
+      "energy_kcal": 460,
+      "sugar_g": 18,
+      "fat_g": 19,
+      "saturated_fat_g": 9,
+      "protein_g": 7,
+      "fiber_g": 5,
+      "salt_g": 0.7
+    },
+    "source": "Synthetic demo dataset"
+  }
+]
