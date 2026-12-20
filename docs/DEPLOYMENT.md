@@ -1,53 +1,67 @@
-# Production launch procedure
+# Production deployment
 
-## Prepared release
+## Verified live demo
 
-The owner approved the current design and functionality. Release work must not add features, expand the six-product catalog or provision Azure resources. Source publication to Priya-raja/foodguard-ai is authorized. Its current visibility is public; no visibility change is authorized without another approval.
+**https://foodguard-ai-delta.vercel.app**
 
-Vercel read-only checks confirmed account `priya-raja`, scope `priyarajas-projects`, active Hobby plan and no existing FoodGuard project. The owner explicitly requires approval before public demo deployment. No Vercel project or deployment has been created by this release preparation.
+Verified anonymously on 2026-12-20 after explicit owner approval. Production deployment `dpl_5ivdDa6mAxKf6FA8jTsPBZFVVaMi` is READY on the owner's existing active Hobby plan. The build machine used the basic plan default. No paid service, Azure resource, custom domain purchase or public Python backend was added.
 
-## Hosting target
+The approved source release and career-folder cleanup both passed GitHub Actions. The final release-record/static-configuration commit is checked separately before handover. Career drafts are absent from the current repository; normal historical commits were retained.
 
-- New project name: `foodguard-ai`, subject to availability.
-- Owner's existing Hobby account; personal/non-commercial demo only.
-- Root: `frontend`; Node.js 24; install `npm ci`; build `npm run build`; static output `out`.
-- No environment variables, paid add-ons, hosted FastAPI, server functions, image optimization service, new domain or Azure resources.
-- Security headers: `frontend/vercel.json`, including `connect-src 'none'`.
-- `.vercelignore` additionally excludes environment files, keys and local caches/build/test output from a source upload.
+## Static hosting settings
 
-The public website uses only local static product data and browser-side deterministic answers. `scripts/check_public_demo.py` rejects a non-static configuration, frontend network invocations, environment/server dependencies, API routes, backend rewrites, private artifacts or inference/service URLs. The publication scanner separately compares source/build files with known private root configuration values.
+- Project: `foodguard-ai`; scope: `priyarajas-projects`.
+- Source root: `frontend`; Node.js: 24.x; install: `npm ci`; build: `npm run build`; output: `out`.
+- Hosting preset: **Other/static**, represented by `framework: null` in frontend/vercel.json.
+- No project environment variables, databases, paid add-ons, image-optimization service or hosted FastAPI.
+- Public CSP and other security headers are in frontend/vercel.json and have been checked on the actual HTTPS domain.
+- Git auto-deployment is not connected. GitHub pushes do not silently publish the website.
 
-## Approval boundary
+The first attempt used the Next.js hosting preset with outputDirectory out; Vercel then expected a server routes manifest in the static directory and rejected the build. Changing only the hosting preset to Other/static fixed the mismatch. The current official CLI 69.6.0 was used; Node.js 24 is confirmed by deployment metadata. No approved page design, typography, colour, image or feature was changed.
 
-After all checks pass and the source commit/CI are reviewable, ask the owner to approve creating and publishing this exact Hobby static project. Do not deploy a temporary/anonymous site, run `vercel link`, create a project or invoke `vercel --prod` before approval. Do not accept a Pro trial or billable integration. Account-plan changes, repository visibility changes or billable services require separate explicit approval.
+Vercel documents framework:null as the [Other preset](https://vercel.com/docs/project-configuration/vercel-json#framework). The application remains Next.js; only the host serves its completed static export instead of expecting a server build.
 
-## Deployment after approval
+## Reproduce an approved deployment
 
-From `frontend/`, with the existing login:
+Use a currently approved source commit. Do not upload the repository root, which contains the ignored private configuration and Python integration.
 
 ```bash
-vercel whoami
-vercel --prod --scope priyarajas-projects
+cd frontend
+npm ci
+npm run lint
+npm run typecheck
+npm test
+npm run build
+python3 ../scripts/check_public_demo.py
+# Link only when this local directory is not already linked:
+npx --yes vercel@69.6.0 link --yes --project foodguard-ai --scope priyarajas-projects
+# Only after approval for the production update:
+npx --yes vercel@69.6.0 deploy --prod --yes --scope priyarajas-projects
 ```
 
-Review prompts: project `foodguard-ai`, correct account, no environment values and static output only. The first deployment may be production even without `--prod`, so no preview should be created before approval either. Do not upload the repository root, which contains the ignored private `.env` and Python integration.
+No environment variables are required. `.vercelignore` excludes environment files, keys, build/test output and caches from source upload. Root/frontend .gitignore rules exclude local .vercel identifiers. Do not add Azure secrets to Vercel, connect a paid integration, accept a Pro trial or change billing/visibility without owner approval.
 
-Do not assume the final domain from the project name. Capture the actual returned URL and inspect that specific deployment.
+## Verified production checks
 
-## Required live verification
+- Public access without a Vercel login or bypass token.
+- HTTP 200 for home, architecture, evaluation and all six product deep links.
+- Actual CSP: connect-src 'none', frame-ancestors 'none', form-action 'self', local images/fonts/scripts only; nosniff, DENY, referrer and permissions headers present.
+- Public `/api/chat` returns 404; the private API is not deployed.
+- 18 Playwright checks passed at 1440px, 768px and 390px against the production URL. Menu/keyboard navigation, existing typography/photography, product facts, search/clearing, questions, follow-ups, unknown-product suggestions and overflow checked.
+- Automated axe scans passed for tested pages/states. This is not a complete manual accessibility certification.
+- After loading the public page, keyword search, questions and follow-ups passed with the browser offline.
+- Live screenshots are stored under docs/screenshots/public-*.png; structured HTTP/test evidence is in docs/release/VERIFICATION.json.
 
-1. Confirm the deployment completes and the HTTPS home URL returns 200 without authentication for public visitors.
-2. Verify `/architecture/`, `/evaluation/` and all six `/products/food-00N/` deep links, including direct reloads.
-3. Check the actual response CSP, `X-Content-Type-Options`, frame restrictions, referrer policy and permissions policy.
-4. Run browser checks at 1440px, 768px and 390px: home, images/fonts, menu/keyboard navigation, search, unknown products, suggested links, contextual questions and follow-ups. Check horizontal overflow and accessibility.
-5. Verify public requests do not contact an inference endpoint; confirm search/questions still work with the browser offline after initial page load.
-6. Confirm no deployed server functions or Python/API deployment, and no Azure environment variables in the public project.
-7. Only then add the verified URL, deployment identifier and results to README and release notes, commit that documentation and verify CI for the documentation commit.
+Repeat the same browser checks against a future approved domain:
+
+```bash
+FOODGUARD_PUBLIC_URL=https://foodguard-ai-delta.vercel.app npm run test:e2e
+```
 
 ## Private demonstrations
 
-Keep the FastAPI/Microsoft Foundry path local and separate. Bind to 127.0.0.1, one worker, private bearer token, explicit existing agent version and separately approved paid-call opt-in. The root `.env` stays ignored and is never copied to Vercel. Public static hosting does not enable the private inference integration.
+The existing Microsoft Foundry/FastAPI path is preserved locally, separately authenticated and not linked from the public demo. Bind 127.0.0.1, one worker, private bearer token, an existing verified agent version and a separately approved paid-call opt-in. Root .env stays ignored. The paid live test was intentionally skipped during launch; no new cloud-agent correctness claim is made.
 
-## Rollback
+## Rollback and limits
 
-Retain the verified static export and source commit. If a deployed check fails, report it and use the account's previous known-good deployment only with appropriate authorization; for an initial release there may be no earlier deployment. Do not delete unrelated projects, mutate Azure resources, change billing or rewrite Git history.
+Retain the current known-good deployment identifier and verified source. A future rollback should target a verified working deployment, not the failed first attempt. Do not delete unrelated projects or mutate Azure resources. Hobby is for personal/non-commercial use with included-usage limits; see the current [Hobby plan](https://vercel.com/docs/plans/hobby).

@@ -4,7 +4,7 @@ This is a synthetic-data portfolio. It is not a certified food safety service.
 
 ## Public demo
 
-Static export only; local JSON plus deterministic TypeScript. No Azure SDK, server route, inference URL or credential is bundled. Vercel headers restrict `connect-src 'none'` to prevent browser fetch/XHR/WebSocket calls in the public deployment. Next.js inline hydration currently requires `script-src 'unsafe-inline'`; no HTML insertion or model HTML rendering is used. Restrictive headers are configuration, not verified deployed headers.
+Static export only; local JSON plus deterministic TypeScript. No Azure SDK, server route, inference URL or credential is bundled. Vercel headers restrict `connect-src 'none'` to prevent browser fetch/XHR/WebSocket calls in the public deployment. Next.js inline hydration currently requires `script-src 'unsafe-inline'`; no HTML insertion or model HTML rendering is used. The production domain has been verified anonymously with these headers; its public /api/chat path returns 404.
 
 ## Private local API
 
@@ -22,9 +22,9 @@ Scope checks are not a comprehensive injection defense. Model output text never 
 
 The private root `.env` remains ignored and is never copied into the public frontend. The publication scanner checks known private endpoint/resource values and token/key patterns without printing values. Gitleaks 8.30.1 scans the staged publication files, static export and actual repository history with redacted output. Two historical nutrition field-name false positives were confirmed; `.gitleaks.toml` allowlists only those exact schema-key values while retaining all default rules. No files or whole credential rules are excluded by that exception.
 
-The initial JavaScript audit found nine affected build/lint dependency entries. Patched npm overrides and the lockfile resolve them; the final npm audit reports zero known vulnerabilities. pip-audit 2.10.1 also reports zero known Python vulnerabilities with no skipped packages. GitHub Actions repeats dependency audits. Results are time-bound and not proof that every vulnerability or secret type is absent. See [release verification](TEST_RESULTS.md).
+The initial JavaScript audit found nine affected build/lint dependency entries. Patched npm overrides and the lockfile resolve them; the final npm audit reports zero known vulnerabilities. pip-audit 2.10.1 also reports zero known Python vulnerabilities with no skipped packages. GitHub Actions repeats dependency audits. A further redacted Gitleaks scan of 21 actual production HTML/JavaScript/CSS files found no secrets. Results are time-bound and not proof that every vulnerability or secret type is absent. See [release verification](TEST_RESULTS.md).
 
-The release gate in scripts/check_public_demo.py rejects frontend API routes, source-level network/environment/server dependencies, non-static/private artifacts, backend rewrites, inference/service URLs and missing public CSP isolation. Browser tests prove the catalog, demo questions and follow-ups work offline. Actual deployed response headers and the absence of server functions must still be verified after owner deployment approval.
+The release gate in scripts/check_public_demo.py rejects frontend API routes, source-level network/environment/server dependencies, non-static/private artifacts, backend rewrites, inference/service URLs and missing public CSP isolation. Browser tests prove the catalog, demo questions and follow-ups work offline. Production response headers have been verified after owner approval. The project uses Other/static with an out/ artifact and zero environment variables; no public inference route exists.
 
 ## Reporting
 

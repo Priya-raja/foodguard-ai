@@ -14,6 +14,8 @@ def check():
     if not re.search(r"output:\s*['\"]export['\"]", config):
         failures.append("Next.js static export is required")
     hosting = json.loads((FRONTEND / "vercel.json").read_text())
+    if hosting.get("framework") is not None:
+        failures.append("Hosting must use the static Other framework, not a server builder")
     if hosting.get("outputDirectory") != "out" or hosting.get("rewrites"):
         failures.append("Hosting must serve out/ without backend rewrites")
     headers = {h["key"].lower(): h["value"] for rule in hosting.get("headers", []) for h in rule["headers"]}

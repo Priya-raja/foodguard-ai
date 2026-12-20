@@ -10,7 +10,7 @@ All results below are observed local checks, not promises of cloud-agent quality
 | Frontend unit/search tests | 10 passed |
 | ESLint and TypeScript | Passed |
 | Next.js production static export | Passed; home, architecture, evaluation and six product pages generated |
-| Playwright Chromium at 1440×1000, 768×1024 and 390×844 | 18 passed |
+| Playwright Chromium at 1440×1000, 768×1024 and 390×844 | 18 passed locally; 18 passed against the public production domain |
 | Automated axe scans | No violations in tested home, product, active-search, answer and unknown-product states |
 | Offline public-demo tests | Keyword search, milk question and nutritional follow-up passed with networking disabled |
 | Deterministic Python evaluation | 10/10 scenarios; zero Azure calls |
@@ -36,8 +36,16 @@ Actual screenshots in docs/screenshots include desktop/tablet/mobile home, produ
 
 Automated scans do not constitute a full manual screen-reader audit or WCAG certification.
 
-## Remote gates
+## Remote verification
 
-The pre-release repository head 1fa83ad55be7499ae8c312b3b47c77c00d75097b had a successful GitHub Actions run. This does not prove the new release commit passes; the new commit must be pushed and its own run verified.
+The approved source release 4b6a9b69ef2967c55ae16368412ef91a2b8b8c8a and career cleanup 68da87778a8f40736d6420aac4a6c35c34a55092 both passed GitHub Actions. The final documentation/static-hosting configuration commit must also have its own run checked.
 
-Vercel account/plan checked read-only: active Hobby account, no existing FoodGuard project. Public deployment and hosted URL/header verification await owner approval. No paid Azure test, new Azure resource or public Python API deployment was performed.
+After explicit owner approval, the application was deployed on the existing active Vercel Hobby account. The initial Next.js preset failed with a static-directory manifest mismatch. Setting framework:null (Other/static) resolved that deployment-configuration issue; no application redesign or feature change was made.
+
+Verified public URL: https://foodguard-ai-delta.vercel.app . Production deployment: dpl_5ivdDa6mAxKf6FA8jTsPBZFVVaMi, READY, Node.js 24, basic plan-default build machine, zero project environment variables.
+
+Anonymous HTTP checks returned 200 for home, architecture, evaluation and all six product pages. Production CSP includes connect-src 'none', frame-ancestors 'none' and form-action 'self'; nosniff, DENY, referrer and permissions headers were confirmed. GET /api/chat returns 404. All 18 live browser checks passed, including offline demo operation and automated accessibility scans. Live screenshots use the public- prefix.
+
+The complete six-commit history scan is clean after the documented exact field-name exception. No paid Azure test, new Azure resource or public Python API deployment was performed. See release/VERIFICATION.json for machine-readable evidence.
+
+The additional redacted secret scan of 21 HTML/JavaScript/CSS files fetched anonymously from the live production domain also passed.

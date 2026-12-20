@@ -1,0 +1,110 @@
+{
+  "url": "https://foodguard-ai-delta.vercel.app",
+  "anonymous_access": true,
+  "routes": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/architecture/",
+      "status": 200
+    },
+    {
+      "path": "/evaluation/",
+      "status": 200
+    },
+    {
+      "path": "/products/food-001/",
+      "status": 200
+    },
+    {
+      "path": "/products/food-002/",
+      "status": 200
+    },
+    {
+      "path": "/products/food-003/",
+      "status": 200
+    },
+    {
+      "path": "/products/food-004/",
+      "status": 200
+    },
+    {
+      "path": "/products/food-005/",
+      "status": 200
+    },
+    {
+      "path": "/products/food-006/",
+      "status": 200
+    }
+  ],
+  "security_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=(), geolocation=()"
+  },
+  "public_api_status": 404,
+  "verified_date": "2026-12-20",
+  "production_deployment": "dpl_5ivdDa6mAxKf6FA8jTsPBZFVVaMi",
+  "deployment_state": "READY",
+  "hosting_plan": "Hobby",
+  "hosting_preset": "Other/static",
+  "node_version": "24.x",
+  "project_environment_variables": 0,
+  "backend_tests": {
+    "passed": 37,
+    "paid_live_skipped": 1
+  },
+  "frontend_unit_tests": {
+    "passed": 10
+  },
+  "browser_tests": {
+    "local_passed": 18,
+    "production_passed": 18,
+    "widths": [
+      1440,
+      768,
+      390
+    ],
+    "offline_demo_passed": true
+  },
+  "deterministic_evaluation": {
+    "passed": 10,
+    "total": 10,
+    "azure_calls": 0
+  },
+  "dependency_audits": {
+    "npm_known_vulnerabilities": 0,
+    "python_known_vulnerabilities": 0,
+    "python_skipped_packages": 0
+  },
+  "history_secret_scan": {
+    "commits_scanned": 6,
+    "findings_after_reviewed_nutrition_field_exception": 0
+  },
+  "source_ci_runs": [
+    {
+      "commit": "4b6a9b69ef2967c55ae16368412ef91a2b8b8c8a",
+      "run_id": 50662573113,
+      "conclusion": "success"
+    },
+    {
+      "commit": "68da87778a8f40736d6420aac4a6c35c34a55092",
+      "run_id": 50662799965,
+      "conclusion": "success"
+    }
+  ],
+  "limitations": [
+    "Synthetic data only; not suitable for real-world food safety decisions",
+    "Paid live Azure smoke test intentionally skipped; cloud behavior remains unverified",
+    "Automated accessibility checks are not a manual screen-reader certification",
+    "Vulnerability and secret scans are time-bound and not exhaustive"
+  ],
+  "live_asset_secret_scan": {
+    "files_scanned": 21,
+    "findings": 0
+  }
+}

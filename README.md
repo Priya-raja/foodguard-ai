@@ -8,17 +8,17 @@ Explore ingredients, declared allergens, may-contain warnings and nutritional in
 
 [![FoodGuard checks](https://github.com/Priya-raja/foodguard-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Priya-raja/foodguard-ai/actions/workflows/ci.yml)
 
-**Launch status:** release checks completed locally; public Vercel deployment awaits owner approval. No verified public application URL is claimed yet. [Release evidence](docs/TEST_RESULTS.md) · [Deployment procedure](docs/DEPLOYMENT.md)
+**Live demo:** [foodguard-ai-delta.vercel.app](https://foodguard-ai-delta.vercel.app) — verified publicly without login on 2026-12-20. [Release evidence](docs/TEST_RESULTS.md) · [Deployment procedure](docs/DEPLOYMENT.md)
 
 ## Application screenshots
 
-Captured from the actual production export using Chromium, not design mockups. Click to inspect the full image.
+Captured from the verified public production website using Chromium, not design mockups. Click to inspect the full image.
 
 | Desktop homepage · 1440px | Mobile homepage · 390px |
 | --- | --- |
-| [![Desktop FoodGuard homepage](docs/screenshots/desktop-home.png)](docs/screenshots/desktop-home.png) | [![Mobile FoodGuard homepage](docs/screenshots/mobile-home.png)](docs/screenshots/mobile-home.png) |
+| [![Desktop FoodGuard homepage](docs/screenshots/public-desktop-home.png)](docs/screenshots/public-desktop-home.png) | [![Mobile FoodGuard homepage](docs/screenshots/public-mobile-home.png)](docs/screenshots/public-mobile-home.png) |
 
-[Chips search](docs/screenshots/desktop-search-chips.png) · [Mobile search](docs/screenshots/mobile-search-chips.png) · [Cited answer](docs/screenshots/mobile-search-answer.png) · [Product detail](docs/screenshots/desktop-product.png) · [Pantry suggestions](docs/screenshots/mobile-pantry-suggestions.png)
+[Chips search](docs/screenshots/public-desktop-search-chips.png) · [Mobile search](docs/screenshots/mobile-search-chips.png) · [Cited answer](docs/screenshots/public-mobile-search-answer.png) · [Product detail](docs/screenshots/public-desktop-product.png) · [Pantry suggestions](docs/screenshots/mobile-pantry-suggestions.png)
 
 The approved experience includes a custom olive heart-and-heartbeat SVG, locally hosted Playfair Display/DM Sans fonts and original food photography. [Asset provenance and prompts](docs/design/PHOTOGRAPHY-V2.md) and [font licenses](frontend/public/fonts) are included.
 
@@ -49,7 +49,7 @@ flowchart TD
   Evidence --> API
 ```
 
-**The public website cannot call the private inference path.** It ships static HTML/CSS/JavaScript, local images/fonts and synthetic JSON. It has no API routes, Azure SDK, credentials, server actions, live toggle or inference endpoint. Vercel configuration applies `connect-src 'none'`; the release gate checks this configuration and the public artifact. Browser tests also demonstrate that search, questions and follow-ups work offline. Actual hosted security headers must still be verified after deployment.
+**The public website cannot call the private inference path.** It ships static HTML/CSS/JavaScript, local images/fonts and synthetic JSON. It has no API routes, Azure SDK, credentials, server actions, live toggle or inference endpoint. Vercel configuration applies `connect-src 'none'`; the release gate checks this configuration and the public artifact. Browser tests also demonstrate that search, questions and follow-ups work offline. The live production security headers and missing public chat endpoint have been verified; [deployment evidence](docs/release/VERIFICATION.json) records the results.
 
 The existing private integration remains available locally: FastAPI → Microsoft Foundry → MCP `knowledge_base_retrieve` → Foundry IQ → Azure AI Search. Minimal reasoning/extractive retrieval, semantic ranking and existing resource names are preserved. No vector database, embedding deployment, additional Azure resource or hosted public Python backend is created.
 
@@ -124,13 +124,16 @@ Verified locally on **2026-12-20**:
 | --- | --- |
 | Backend unit, integration and SDK compatibility tests | **37 passed; 1 paid live test skipped** |
 | Frontend engine and search tests | **10 passed** |
-| Browser checks at 1440px, 768px and 390px | **18 passed**, including offline public-demo checks |
+| Browser checks at 1440px, 768px and 390px | **18 passed locally and 18 against production**, including offline public-demo checks |
 | Deterministic application evaluation | **10/10 scenarios passed; 0 Azure calls** |
 | Python lint/format, TypeScript, ESLint, production export | Passed |
 | npm audit after dependency remediation | **0 known vulnerabilities** |
 | pip-audit 2.10.1 | **0 known vulnerabilities; no skipped packages** |
 | Publication-value scan and public static/inference boundary gate | Passed |
-| Gitleaks historical scan | Four existing commits scanned; two public nutrition field-name false positives reviewed and narrowly allowlisted; final scan clean |
+| Gitleaks historical scan | Six published commits scanned; two public nutrition field-name false positives reviewed and narrowly allowlisted; final scan clean |
+| GitHub Actions | [Source release](https://github.com/Priya-raja/foodguard-ai/actions/runs/50662573113) and [career cleanup](https://github.com/Priya-raja/foodguard-ai/actions/runs/50662799965) passed |
+| Public URL, product deep links and security headers | Verified; `/api/chat` returns 404 |
+| Secret scan of 21 actual public HTML/JS/CSS files | Passed |
 
 The evaluation measures deterministic application assertions using synthetic evidence. **It is not an LLM accuracy, groundedness or cloud reliability benchmark.** Microsoft Foundry agent v1/v2 comparison, current deployed version and current live MCP schema remain unmeasured. Actual cloud token usage is shown only when supplied by a live SDK response; public metadata never invents it.
 
@@ -160,9 +163,9 @@ GitHub Actions runs the same unprivileged demo checks and dependency audits; it 
 
 ## Production deployment
 
-The intended target is a new **Vercel Hobby** project serving only `frontend/out`, on the owner's existing Hobby account. No environment variables, databases, domains, paid integrations or Python functions are needed. Hobby is for [personal/non-commercial use](https://vercel.com/docs/plans/hobby); account limits still apply.
+The verified public demo runs on the owner's existing **Vercel Hobby** plan at [foodguard-ai-delta.vercel.app](https://foodguard-ai-delta.vercel.app). The owner explicitly approved project creation and deployment. It serves only `frontend/out` using Vercel's **Other/static** preset (`framework: null`), with Node.js 24, `npm ci` and no project environment variables. The initial Next.js-preset attempt failed because it expected a server manifest in the static directory; selecting the static preset fixed the deployment without changing the application.
 
-Owner approval is required before creating the Vercel project/deployment. Repository visibility is already public and will not be changed. Deployment will only be reported successful after the returned HTTPS URL, response headers, product deep links, search, mobile rendering and inference isolation have been checked. [Deployment and rollback procedure](docs/DEPLOYMENT.md)
+No database, paid add-on, purchased domain, hosted Python service, Azure credential or new Azure resource was added. Hobby is for [personal/non-commercial use](https://vercel.com/docs/plans/hobby); included-usage limits still apply. Git auto-deployment is not connected: source pushes do not silently publish a new website. [Deployment and rollback procedure](docs/DEPLOYMENT.md) · [Verification evidence](docs/release/VERIFICATION.json)
 
 ## Known limitations
 
@@ -174,7 +177,7 @@ Owner approval is required before creating the Vercel project/deployment. Reposi
 - Private sessions, limits and authentication serve one local demonstrator. They are not a multi-tenant production API.
 - Vulnerability and secret scanners report known findings at scan time, not a guarantee that every flaw or credential type is absent. New advisories can appear after release.
 - Inline Next.js hydration currently needs CSP `script-src 'unsafe-inline'`. Responses are rendered as text, with no model-provided HTML insertion.
-- Public URL and deployed-header verification remain pending owner deployment approval. No successful deployment is claimed in this document.
+- Public hosting is the static demonstration only. The existing live Microsoft Foundry path stays private and still requires separately approved paid testing.
 
 ## Repository guide
 

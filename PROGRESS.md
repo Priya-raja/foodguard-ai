@@ -143,3 +143,12 @@
 
 - Removed docs/career and its two draft files from the current project. Removed active README/final-report references. Historical Git commits are retained; no history rewrite was requested.
 - Publishing this cleanup after the approved release; the final GitHub Actions gate will be checked against the cleanup commit.
+
+## Approved public deployment verified
+
+- Owner explicitly approved the free Vercel deployment. Created only the foodguard-ai project in the existing active Hobby scope, with zero project environment variables, Node 24 and the basic plan-default build machine. No Azure resources, paid services or custom domain purchase.
+- First deployment failed due to the Next.js preset expecting server manifests in the static out directory. Corrected only hosting configuration to framework:null (Other/static), strengthened the release gate accordingly, and used official Vercel CLI 69.6.0. No UI/design/feature changes.
+- Production deployment dpl_5ivdDa6mAxKf6FA8jTsPBZFVVaMi is READY. Verified public URL: https://foodguard-ai-delta.vercel.app . Anonymous HTTP access works; nine main/product routes return 200, the actual CSP blocks API connections, security headers are present and /api/chat returns 404.
+- All 18 browser tests passed against the live site at desktop/tablet/mobile sizes, including automated accessibility and offline public-demo operation. Reviewed public desktop/mobile screenshots. Redacted secret scan of 21 live HTML/JS/CSS files passed.
+- Source release 4b6a9b6 and owner-requested career-folder removal 68da877 both passed GitHub Actions. Six-commit history scan passed. Source/static-hosting correction and final live verification records are being published together; the final commit's own Actions run must be checked.
+- Private FastAPI/Foundry integration remains available locally and unchanged. The paid Azure test stays skipped; no paid inference call was made.
